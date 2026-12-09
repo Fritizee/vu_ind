@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VU: laisvos vietos · Individualiosios studijos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VU Stiliaus knyga: tamsiai vyšninė #78003F, ryškiai raudona #E64164,
+   tamsiai pilka #414141, šviesiai pilka #DCDCDC, balta #FFFFFF, šriftas Raleway */
+:root{
+  --vu-cherry:#78003F;
+  --vu-cherry-mid:#933365;
+  --vu-cherry-soft:#F2E6EC;
+  --vu-cherry-line:#E4CCD9;
+  --vu-red:#E64164;
+  --vu-red-soft:#FDECEF;
+  --vu-bg:#F6F6F6;
+  --vu-card:#FFFFFF;
+  --vu-text:#414141;
+  --vu-text-strong:#262626;
+  --vu-mute:#7D7D7D;
+  --vu-line:#DCDCDC;
+  --vu-ok:#1E6F50;
+  --vu-ok-bg:#EAF5F0;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --vu-cherry:#78003F;
+    --vu-cherry-mid:#AE668C;
+    --vu-cherry-soft:#2E1823;
+    --vu-cherry-line:#5A2942;
+    --vu-red:#E64164;
+    --vu-red-soft:#3A1B24;
+    --vu-bg:#161516;
+    --vu-card:#201E20;
+    --vu-text:#DCDCDC;
+    --vu-text-strong:#FFFFFF;
+    --vu-mute:#A8A8A8;
+    --vu-line:#383438;
+    --vu-ok:#54C798;
+    --vu-ok-bg:#182D24;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--vu-bg);
+  color:var(--vu-text);
+  font:15px/1.5 "GT Walsheim","Raleway",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.vu-header{
+  background:var(--vu-cherry);
+  color:#FFFFFF;
+  border-bottom:4px solid var(--vu-red);
+}
+.vu-header-inner{
+  max-width:1060px;
+  margin:0 auto;
+  padding:22px 20px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  align-items:center;
+  justify-content:space-between;
+}
+.vu-brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.vu-mark{
+  width:46px;
+  height:46px;
+  border-radius:6px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:18px;
+  letter-spacing:.06em;
+  color:#FFFFFF;
+  flex-shrink:0;
+}
+.vu-eyebrow{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#DCDCDC;
+  margin-bottom:2px;
+}
+h1{
+  margin:0;
+  font-size:22px;
+  font-weight:700;
+  line-height:1.2;
+  color:#FFFFFF;
+}
+.vu-sub{
+  font-size:13px;
+  color:#DCDCDC;
+  margin-top:4px;
+}
+.vu-source-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:6px;
+  color:#FFFFFF;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  transition:background .15s,border-color .15s;
+}
+.vu-source-link:hover{
+  background:rgba(255,255,255,.12);
+  border-color:#FFFFFF;
+}
+main{
+  max-width:1060px;
+  margin:0 auto;
+  padding:20px 20px 64px;
+}
+.summary{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;
+  margin-bottom:16px;
+}
+.kpi{
+  background:var(--vu-card);
+  border:1px solid var(--vu-line);
+  border-radius:8px;
+  padding:12px 14px;
+}
+.kpi-val{
+  font-size:22px;
+  font-weight:700;
+  color:var(--vu-cherry);
+  font-variant-numeric:tabular-nums;
+  line-height:1.2;
+}
+@media(prefers-color-scheme:dark){
+  .kpi-val{color:#F2B8D3}
+}
+.kpi-val.accent{color:var(--vu-red)}
+.kpi-lbl{
+  font-size:12px;
+  color:var(--vu-mute);
+  margin-top:2px;
+}
+.controls{
+  background:var(--vu-card);
+  border:1px solid var(--vu-line);
+  border-radius:8px;
+  padding:14px;
+  margin-bottom:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+input[type=search],select{
+  padding:9px 12px;
+  border:1px solid var(--vu-line);
+  border-radius:6px;
+  background:var(--vu-card);
+  color:var(--vu-text-strong);
+  font:inherit;
+  font-size:14px;
+  outline:none;
+  transition:border-color .15s;
+}
+input[type=search]:focus,select:focus{
+  border-color:var(--vu-cherry);
+}
+input[type=search]{
+  flex:1;
+  min-width:220px;
+}
+label.chk{
+  display:inline-flex;
+  gap:7px;
+  align-items:center;
+  font-size:14px;
+  color:var(--vu-text);
+  cursor:pointer;
+  user-select:none;
+}
+label.chk input{
+  accent-color:var(--vu-cherry);
+  width:16px;
+  height:16px;
+}
+button.btn{
+  padding:8px 14px;
+  border:1px solid var(--vu-cherry);
+  border-radius:6px;
+  background:transparent;
+  color:var(--vu-cherry);
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+}
+@media(prefers-color-scheme:dark){
+  button.btn{border-color:var(--vu-cherry-mid);color:#F2B8D3}
+}
+button.btn:hover{
+  background:var(--vu-cherry);
+  color:#FFFFFF;
+}
+button.btn.on{
+  background:var(--vu-cherry);
+  color:#FFFFFF;
+}
+.meta-bar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  color:var(--vu-mute);
+  margin-bottom:8px;
+}
+.err{
+  background:var(--vu-red-soft);
+  color:var(--vu-red);
+  border:1px solid var(--vu-red);
+  border-radius:8px;
+  padding:10px 14px;
+  margin-bottom:14px;
+  font-size:14px;
+  font-weight:600;
+}
+.fac{
+  margin:26px 0 10px;
+  padding-bottom:6px;
+  border-bottom:2px solid var(--vu-cherry);
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--vu-cherry);
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+}
+@media(prefers-color-scheme:dark){
+  .fac{color:#F2B8D3;border-bottom-color:var(--vu-cherry-mid)}
+}
+.fac span{
+  font-size:12px;
+  font-weight:500;
+  color:var(--vu-mute);
+  text-transform:none;
+  letter-spacing:0;
+}
+.c{
+  background:var(--vu-card);
+  border:1px solid var(--vu-line);
+  border-left:4px solid var(--vu-cherry);
+  border-radius:8px;
+  padding:14px 16px;
+  margin-bottom:10px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px 18px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.c:hover{
+  border-color:var(--vu-cherry-mid);
+  box-shadow:0 2px 8px rgba(120,0,63,.06);
+}
+.c.full{
+  border-left-color:var(--vu-line);
+  opacity:.82;
+}
+.c.new{
+  border-color:var(--vu-red);
+  border-left:4px solid var(--vu-red);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--vu-red) 20%,transparent);
+}
+.title-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-bottom:4px;
+}
+.name{
+  font-weight:700;
+  font-size:16px;
+  color:var(--vu-text-strong);
+}
+.badge-new{
+  background:var(--vu-red);
+  color:#FFFFFF;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.03em;
+  padding:2px 7px;
+  border-radius:4px;
+  text-transform:uppercase;
+}
+.meta{
+  color:var(--vu-text);
+  font-size:13.5px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+}
+.tag{
+  display:inline-block;
+  background:var(--vu-cherry-soft);
+  color:var(--vu-cherry);
+  border:1px solid var(--vu-cherry-line);
+  font-size:12px;
+  font-weight:600;
+  padding:1px 8px;
+  border-radius:999px;
+}
+@media(prefers-color-scheme:dark){
+  .tag{color:#F2B8D3}
+}
+.note,.req{
+  font-size:12.5px;
+  color:var(--vu-mute);
+  margin-top:5px;
+}
+.links{
+  margin-top:8px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.links a{
+  color:var(--vu-cherry);
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+}
+@media(prefers-color-scheme:dark){
+  .links a{color:#F2B8D3}
+}
+.links a:hover{
+  color:var(--vu-red);
+  text-decoration:underline;
+}
+.places{
+  text-align:right;
+  align-self:center;
+  min-width:112px;
+  font-variant-numeric:tabular-nums;
+}
+.places-num{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:6px;
+  background:var(--vu-ok-bg);
+  color:var(--vu-ok);
+  font-size:22px;
+  font-weight:800;
+  line-height:1.15;
+}
+.places.low .places-num{
+  background:var(--vu-red-soft);
+  color:var(--vu-red);
+}
+.places.zero .places-num{
+  background:var(--vu-bg);
+  color:var(--vu-mute);
+}
+.places-lbl{
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  color:var(--vu-text);
+  margin-top:4px;
+}
+.places-cap{
+  display:block;
+  font-size:12px;
+  color:var(--vu-mute);
+}
+.delta{
+  display:inline-block;
+  margin-top:4px;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--vu-red);
+}
+.empty{
+  background:var(--vu-card);
+  border:1px dashed var(--vu-line);
+  border-radius:8px;
+  color:var(--vu-mute);
+  padding:36px 16px;
+  text-align:center;
+}
+@media(max-width:640px){
+  .c{grid-template-columns:1fr}
+  .places{text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding-top:6px;border-top:1px solid var(--vu-line)}
+  .places-lbl,.places-cap{display:inline}
+}
+</style>
+</head>
+<body>
+<header class="vu-header">
+  <div class="vu-header-inner">
+    <div class="vu-brand">
+      <div class="vu-mark" aria-hidden="true">VU</div>
+      <div>
+        <div class="vu-eyebrow">Vilniaus universitetas</div>
+        <h1>Individualiųjų studijų laisvos vietos</h1>
+        <div class="vu-sub" id="sub">Kūrybos komunikacija (2026 p.m.) · Kraunami duomenys…</div>
+      </div>
+    </div>
+    <a class="vu-source-link" id="src" href="https://www.vu.lt/ind/?p_lpd_srautas_id=46&amp;p_kalba_name=lt&amp;p_kam_skirta=25109&amp;p_pad_id=-1&amp;p_ind_dal_blokas_id=" target="_blank" rel="noopener">VU lentelė ↗</a>
+  </div>
+</header>
+
+<main>
+  <div id="err"></div>
+
+  <section class="summary" aria-label="Suvestinė">
+    <div class="kpi"><div class="kpi-val" id="k-free-courses">—</div><div class="kpi-lbl">Dalykų su laisvomis vietomis</div></div>
+    <div class="kpi"><div class="kpi-val accent" id="k-free-seats">—</div><div class="kpi-lbl">Iš viso laisvų vietų</div></div>
+    <div class="kpi"><div class="kpi-val" id="k-shown">—</div><div class="kpi-lbl">Rodoma pagal filtrus</div></div>
+    <div class="kpi"><div class="kpi-val" id="k-updated">—</div><div class="kpi-lbl">Paskutinis atnaujinimas</div></div>
+  </section>
+
+  <section class="controls" aria-label="Filtrai">
+    <div class="bar">
+      <input type="search" id="q" placeholder="Ieškoti pagal dalyką, dėstytoją, reikalavimus ar fakultetą…">
+      <select id="lang"><option value="">Visos kalbos</option></select>
+      <select id="mode">
+        <option value="">Visi vykdymo būdai</option>
+        <option value="kontaktinis">kontaktinis</option>
+        <option value="nuotolinis">nuotolinis</option>
+        <option value="mišrus">mišrus</option>
+      </select>
+      <select id="block"><option value="">Visi dalykų blokai</option></select>
+    </div>
+    <div class="bar" style="justify-content:space-between">
+      <label class="chk"><input type="checkbox" id="onlyfree" checked> Rodyti tik dalykus su laisvomis vietomis</label>
+      <button class="btn" id="notif" type="button">Įjungti pranešimus</button>
+    </div>
+  </section>
+
+  <div class="meta-bar" id="stat"></div>
+  <div id="list"></div>
+</main>
+
+<script>
+let DATA=null, known={}, first=true;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function ltPlural(n, one, few, many){
+  const mod100=n%100, mod10=n%10;
+  if(mod100>=11&&mod100<=19) return many;
+  if(mod10===1) return one;
+  if(mod10>=2&&mod10<=9) return few;
+  return many;
+}
+
+function updateSelect(id, allLabel, values){
+  const sel=$(id);
+  if(sel.options.length-1!==values.length){
+    const cur=sel.value;
+    sel.innerHTML=`<option value="">${esc(allLabel)}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    sel.value=cur;
+  }
+}
+
+async function load(){
+  try{
+    const res=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    DATA=await res.json();
+    notify();
+    render();
+  }catch(e){
+    $('err').innerHTML='<div class="err">Nepavyko užkrauti duomenų failo (data.json): '+esc(e)+'</div>';
+  }
+}
+
+function notify(){
+  if(!DATA||!DATA.courses) return;
+  const fresh=[];
+  DATA.courses.forEach(c=>{
+    const was=known[c.id];
+    if(!first && c.free>0 && (was===undefined||was===0)) fresh.push(c);
+    known[c.id]=c.free;
+  });
+  fresh.forEach(c=>c._new=true);
+  if(fresh.length && 'Notification' in window && Notification.permission==='granted'){
+    new Notification('VU: atsirado laisvų vietų',{
+      body:fresh.map(c=>`${c.name} (${c.free} ${ltPlural(c.free,'laisva vieta','laisvos vietos','laisvų vietų')})`).join('\n')
+    });
+  }
+  first=false;
+}
+
+function render(){
+  if(!DATA) return;
+  const q=$('q').value.trim().toLowerCase();
+  const lang=$('lang').value;
+  const mode=$('mode').value;
+  const block=$('block').value;
+  const only=$('onlyfree').checked;
+
+  const langs=[...new Set(DATA.courses.map(c=>c.lang))].sort((a,b)=>a.localeCompare(b,'lt'));
+  const blocks=[...new Set(DATA.courses.map(c=>c.block).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'lt'));
+  updateSelect('lang','Visos kalbos',langs);
+  updateSelect('block','Visi dalykų blokai',blocks);
+
+  const t=DATA.updated?new Date(DATA.updated*1000).toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+  const mins=Math.max(1,Math.round((DATA.refresh_seconds||300)/60));
+  $('sub').textContent=`Kūrybos komunikacija (2026 p.m.) · VU duomenys atnaujinti ${t} (atnaujinama kas ~${mins} min.)`;
+  if(DATA.source) $('src').href=DATA.source;
+  $('err').innerHTML=DATA.error?'<div class="err">'+esc(DATA.error)+'</div>':'';
+
+  const freeCourses=DATA.courses.filter(c=>c.free>0);
+  const totalFreeSeats=freeCourses.reduce((s,c)=>s+c.free,0);
+  $('k-free-courses').textContent=freeCourses.length;
+  $('k-free-seats').textContent=totalFreeSeats;
+  $('k-updated').textContent=t;
+
+  let rows=DATA.courses.filter(c=>
+    (!only||c.free>0)&&
+    (!lang||c.lang===lang)&&
+    (!mode||c.mode===mode)&&
+    (!block||c.block===block)&&
+    (!q||(`${c.name} ${c.lecturer} ${c.faculty} ${c.requirements||''} ${c.block||''}`).toLowerCase().includes(q))
+  );
+  rows.sort((a,b)=>a.faculty.localeCompare(b.faculty,'lt')||a.name.localeCompare(b.name,'lt'));
+
+  $('k-shown').textContent=rows.length;
+  $('stat').innerHTML=`<span>Rodoma <strong>${rows.length}</strong> iš <strong>${DATA.courses.length}</strong> dalykų</span>`+
+    (DATA.unparsed&&DATA.unparsed.length?`<span>Neatpažintų eilučių: ${DATA.unparsed.length}</span>`:'');
+
+  if(!rows.length){
+    $('list').innerHTML='<div class="empty">'+(DATA.courses.length?'Pagal pasirinktus filtrus dalykų nerasta.':'Kol kas nėra duomenų.')+'</div>';
+    return;
+  }
+
+  const countsByFac={};
+  for(const c of rows) countsByFac[c.faculty]=(countsByFac[c.faculty]||0)+1;
+
+  let html='',fac=null;
+  for(const c of rows){
+    if(c.faculty!==fac){
+      fac=c.faculty;
+      const cnt=countsByFac[fac];
+      html+=`<div class="fac">${esc(fac||'Nenurodytas padalinys')}<span>${cnt} ${ltPlural(cnt,'dalykas','dalykai','dalykų')}</span></div>`;
+    }
+    const clsPlaces=c.free===0?'zero':(c.free<=3?'low':'');
+    const clsCard=(c._new?'new ':'')+(c.free===0?'full':'');
+    const freeWord=ltPlural(c.free,'laisva vieta','laisvos vietos','laisvų vietų');
+    const delta=(c.prev_free!=null&&c.prev_free!==c.free)?`<span class="delta">buvo ${c.prev_free}</span>`:'';
+    const shortBlock=c.block?c.block.replace(/ \(moduliai\)/g,''):'';
+    html+=`<article class="c ${clsCard}">
+      <div>
+        <div class="title-row">
+          <div class="name">${esc(c.name)}</div>
+          ${c._new?'<span class="badge-new">Naujos vietos</span>':''}
+        </div>
+        <div class="meta">
+          <span>${esc(c.lecturer||'Dėstytojas nenurodytas')}</span>
+          <span>· ${esc(c.credits)} kr. (${esc(c.hours)} val.)</span>
+          <span class="tag">${esc(c.lang)} k.</span>
+          <span class="tag">${esc(c.mode)}</span>
+          ${shortBlock?`<span>· ${esc(shortBlock)}</span>`:''}
+        </div>
+        ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
+        ${c.requirements?`<div class="req"><strong>Reikalavimai:</strong> ${esc(c.requirements)}</div>`:''}
+        <div class="links">
+          ${c.syllabus?`<a href="${esc(c.syllabus)}" target="_blank" rel="noopener">Dalyko aprašas ↗</a>`:''}
+          ${c.schedule?`<a href="${esc(c.schedule)}" target="_blank" rel="noopener">Tvarkaraštis ↗</a>`:''}
+        </div>
+      </div>
+      <div class="places ${clsPlaces}">
+        <span class="places-num">${c.free}</span>
+        <span class="places-lbl">${freeWord}</span>
+        <span class="places-cap">užimta ${c.occupied} iš ${c.total}</span>
+        ${delta}
+      </div>
+    </article>`;
+  }
+  $('list').innerHTML=html;
+}
+
+['q','lang','mode','block','onlyfree'].forEach(i=>$(i).addEventListener('input',render));
+function syncNotifBtn(){
+  if(!('Notification' in window)){$('notif').textContent='Pranešimai nepalaikomi';$('notif').disabled=true;return;}
+  if(Notification.permission==='granted'){$('notif').textContent='Pranešimai įjungti';$('notif').classList.add('on');}
+  else if(Notification.permission==='denied'){$('notif').textContent='Pranešimai užblokuoti';$('notif').classList.remove('on');}
+  else{$('notif').textContent='Įjungti pranešimus';$('notif').classList.remove('on');}
+}
+$('notif').onclick=()=>Notification.requestPermission().then(syncNotifBtn);
+syncNotifBtn();
+load();
+setInterval(load,60000);
+</script>
+</body>
+</html>
