@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VU: tvarkaraštis ir konfliktai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VU Stiliaus knyga: tamsiai vyšninė #78003F, ryškiai raudona #E64164,
+   tamsiai pilka #414141, šviesiai pilka #DCDCDC, balta #FFFFFF, šriftas Raleway */
+:root{
+  --vu-cherry:#78003F;
+  --vu-cherry-mid:#933365;
+  --vu-cherry-soft:#F2E6EC;
+  --vu-cherry-line:#E4CCD9;
+  --vu-red:#E64164;
+  --vu-red-soft:#FDECEF;
+  --vu-bg:#F6F6F6;
+  --vu-card:#FFFFFF;
+  --vu-text:#414141;
+  --vu-text-strong:#262626;
+  --vu-mute:#7D7D7D;
+  --vu-line:#DCDCDC;
+  --vu-ok:#1E6F50;
+  --vu-ok-bg:#EAF5F0;
+  --vu-warn:#9A5200;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --vu-cherry:#78003F;
+    --vu-cherry-mid:#AE668C;
+    --vu-cherry-soft:#2E1823;
+    --vu-cherry-line:#5A2942;
+    --vu-red:#E64164;
+    --vu-red-soft:#3A1B24;
+    --vu-bg:#161516;
+    --vu-card:#201E20;
+    --vu-text:#DCDCDC;
+    --vu-text-strong:#FFFFFF;
+    --vu-mute:#A8A8A8;
+    --vu-line:#383438;
+    --vu-ok:#54C798;
+    --vu-ok-bg:#182D24;
+    --vu-warn:#F0A84C;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--vu-bg);
+  color:var(--vu-text);
+  font:15px/1.5 "GT Walsheim","Raleway",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.vu-header{background:var(--vu-cherry);color:#FFFFFF;border-bottom:4px solid var(--vu-red)}
+.vu-header-inner{max-width:1180px;margin:0 auto;padding:18px 20px 0}
+.vu-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-bottom:16px}
+.vu-brand{display:flex;align-items:center;gap:14px}
+.vu-mark{
+  width:46px;height:46px;border-radius:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;
+  font-weight:800;font-size:18px;letter-spacing:.06em;color:#FFFFFF;flex-shrink:0;
+}
+.vu-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#DCDCDC;margin-bottom:2px}
+h1{margin:0;font-size:21px;font-weight:700;line-height:1.2;color:#FFFFFF}
+.vu-sub{font-size:13px;color:#DCDCDC;margin-top:4px}
+.vu-source-link{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+  border:1px solid rgba(255,255,255,.4);border-radius:6px;color:#FFFFFF;
+  text-decoration:none;font-size:13px;font-weight:600;transition:background .15s,border-color .15s;
+}
+.vu-source-link:hover{background:rgba(255,255,255,.12);border-color:#FFFFFF}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{
+  padding:10px 18px;background:transparent;border-radius:6px 6px 0 0;
+  color:#DCDCDC;font-size:14px;font-weight:700;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s;
+}
+.nav-tab:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
+.nav-tab.active{background:var(--vu-bg);color:var(--vu-cherry)}
+@media(prefers-color-scheme:dark){.nav-tab.active{color:#F2B8D3}}
+.tab-badge{background:var(--vu-red);color:#FFFFFF;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px}
+main{max-width:1180px;margin:0 auto;padding:20px 20px 64px}
+.err{background:var(--vu-red-soft);color:var(--vu-red);border:1px solid var(--vu-red);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
+.ok-box{background:var(--vu-ok-bg);color:var(--vu-ok);border:1px solid var(--vu-ok);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
+.cal-grid-wrap{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.cal-grid-wrap{grid-template-columns:1fr}}
+.panel{background:var(--vu-card);border:1px solid var(--vu-line);border-radius:8px;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--vu-cherry);border-bottom:1px solid var(--vu-line);padding-bottom:6px}
+@media(prefers-color-scheme:dark){.panel h2{color:#F2B8D3}}
+button.btn,label.btn{
+  padding:8px 14px;border:1px solid var(--vu-cherry);border-radius:6px;background:transparent;
+  color:var(--vu-cherry);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s;
+}
+@media(prefers-color-scheme:dark){button.btn,label.btn{border-color:var(--vu-cherry-mid);color:#F2B8D3}}
+button.btn:hover,label.btn:hover{background:var(--vu-cherry);color:#FFFFFF}
+button.btn.sm,label.btn.sm{padding:5px 10px;font-size:12.5px}
+.sel-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--vu-line);font-size:13px}
+.sel-item:last-child{border-bottom:none}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;flex-shrink:0;margin-top:5px}
+.sel-status{font-size:11.5px;color:var(--vu-mute);margin-top:2px}
+.sel-status.warn{color:var(--vu-warn)}
+.rm-btn{border:none;background:transparent;color:var(--vu-mute);font-size:16px;cursor:pointer;padding:0 4px;line-height:1}
+.rm-btn:hover{color:var(--vu-red)}
+.week-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.week-title{font-weight:700;font-size:15px;color:var(--vu-text-strong)}
+.week-table-wrap{overflow-x:auto}
+.week-grid{display:grid;grid-template-columns:56px repeat(6,minmax(130px,1fr));border:1px solid var(--vu-line);border-radius:8px;overflow:hidden;background:var(--vu-card)}
+.wg-head{background:var(--vu-cherry-soft);color:var(--vu-cherry);font-size:12px;font-weight:700;padding:8px 6px;text-align:center;border-bottom:1px solid var(--vu-line);border-left:1px solid var(--vu-line)}
+@media(prefers-color-scheme:dark){.wg-head{color:#F2B8D3}}
+.wg-head:first-child{border-left:none}
+.wg-hours{position:relative;height:660px;border-right:1px solid var(--vu-line);font-size:11px;color:var(--vu-mute);font-variant-numeric:tabular-nums}
+.wg-hour{position:absolute;left:0;right:6px;text-align:right;transform:translateY(-50%)}
+.wg-day{position:relative;height:660px;border-left:1px solid var(--vu-line);background-image:linear-gradient(to bottom,var(--vu-line) 1px,transparent 1px);background-size:100% 55px}
+.wg-ev{position:absolute;left:3px;right:3px;border-radius:5px;padding:4px 6px;font-size:11.5px;line-height:1.25;overflow:hidden;border-left:3px solid;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.wg-ev.approx{border-style:dashed;border-width:1.5px;border-left-width:3px;opacity:.88}
+.wg-ev.conflict{outline:2px solid var(--vu-red);z-index:3}
+.wg-ev b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-ev small{display:block;opacity:.85;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<header class="vu-header">
+  <div class="vu-header-inner">
+    <div class="vu-top">
+      <div class="vu-brand">
+        <div class="vu-mark" aria-hidden="true">VU</div>
+        <div>
+          <div class="vu-eyebrow">Vilniaus universitetas</div>
+          <h1>Tvarkaraštis ir laiko konfliktai</h1>
+          <div class="vu-sub" id="sub">Kūrybos komunikacija (2026 p.m.) · Kraunami duomenys…</div>
+        </div>
+      </div>
+      <a class="vu-source-link" id="src" href="https://www.vu.lt/ind/?p_lpd_srautas_id=46&amp;p_kalba_name=lt&amp;p_kam_skirta=25109&amp;p_pad_id=-1&amp;p_ind_dal_blokas_id=" target="_blank" rel="noopener">VU lentelė ↗</a>
+    </div>
+    <nav class="nav-tabs" aria-label="Puslapiai">
+      <a class="nav-tab" href="./index.html">Dalykai</a>
+      <a class="nav-tab active" href="./calendar.html">Tvarkaraštis ir konfliktai <span class="tab-badge" id="cal-count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="err"></div>
+  <div id="conflict-summary"></div>
+
+  <div class="cal-grid-wrap">
+    <aside>
+      <div class="panel">
+        <h2>Pasirinkti dalykai</h2>
+        <div id="selected-list"><div class="sel-status">Pridėkite dalykų puslapyje „Dalykai“.</div></div>
+      </div>
+      <div class="panel">
+        <h2>Privalomas grupės tvarkaraštis (.ics)</h2>
+        <div class="sel-status" style="margin-bottom:8px">Įkelkite atsisiųstą grupės <code>.ics</code> failą iš <code>tvarkarasciai.vu.lt</code>.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label class="btn sm" style="display:inline-flex;align-items:center">
+            Įkelti .ics failą
+            <input type="file" id="grp-file" accept=".ics,text/calendar" style="display:none">
+          </label>
+          <button class="btn sm" id="grp-clear" type="button">Išvalyti</button>
+        </div>
+        <div id="grp-status" class="sel-status" style="margin-top:8px"></div>
+      </div>
+    </aside>
+
+    <div>
+      <div class="panel">
+        <div class="week-bar">
+          <div style="display:flex;gap:6px">
+            <button class="btn sm" id="prev-week" type="button">‹ Ankstesnė</button>
+            <button class="btn sm" id="next-week" type="button">Kita ›</button>
+          </div>
+          <div class="week-title" id="week-title">Savaitė</div>
+          <button class="btn sm" id="sem-week" type="button">Į pirmojo užsiėmimo savaitę</button>
+        </div>
+        <div class="week-table-wrap"><div class="week-grid" id="week-grid"></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const PALETTE=['#78003F','#1E6F50','#2B5B84','#8C4A00','#6A3D9A','#00796B','#B23A48'];
+const GROUP_COLOR='#414141';
+const DAYS_LT=['Pirmadienis','Antradienis','Trečiadienis','Ketvirtadienis','Penktadienis','Šeštadienis','Sekmadienis'];
+const DAY_STEMS=[['pirmadien',0],['antradien',1],['trečiadien',2],['ketvirtadien',3],['penktadien',4],['šeštadien',5],['sekmadien',6]];
+
+let DATA=null;
+let SELECTED=JSON.parse(localStorage.getItem('vu_selected_ids')||'[]');
+let GROUP_EVENTS=JSON.parse(localStorage.getItem('vu_group_events')||'[]');
+let WEEK_MONDAY='2027-02-08';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function ltPlural(n, one, few, many){
+  const mod100=n%100, mod10=n%10;
+  if(mod100>=11&&mod100<=19) return many;
+  if(mod10===1) return one;
+  if(mod10>=2&&mod10<=9) return few;
+  return many;
+}
+
+function saveSelected(){
+  localStorage.setItem('vu_selected_ids',JSON.stringify(SELECTED));
+  $('cal-count').textContent=SELECTED.length;
+}
+$('cal-count').textContent=SELECTED.length;
+
+function removeCourse(id){
+  SELECTED=SELECTED.filter(x=>x!==id);
+  saveSelected();
+  renderCalendar();
+}
+
+function parseApproxFromNote(note){
+  if(!note) return [];
+  const low=note.toLowerCase();
+  const out=[];
+  for(const [stem,wd] of DAY_STEMS){
+    const re=new RegExp(stem+'\\S*[^\\d]{0,20}(\\d{1,2})[:.](\\d{2})\\s*[-–]\\s*(\\d{1,2})[:.](\\d{2})','g');
+    let m;
+    while((m=re.exec(low))!==null){
+      out.push({weekday:wd, startTime:`${String(m[1]).padStart(2,'0')}:${m[2]}`, endTime:`${String(m[3]).padStart(2,'0')}:${m[4]}`});
+    }
+  }
+  return out;
+}
+
+function parseIcsClient(text){
+  const unfolded=text.replace(/\r?\n[ \t]/g,'');
+  const events=[];
+  let inEv=false, cur={};
+  for(const line of unfolded.split(/\r?\n/)){
+    if(line==='BEGIN:VEVENT'){inEv=true;cur={};}
+    else if(line==='END:VEVENT'){
+      inEv=false;
+      if(cur.start&&cur.end&&cur.start.includes('T')){
+        events.push({start:cur.start,end:cur.end,title:cur.summary||'Grupės paskaita',rooms:cur.location||''});
+      }
+    }else if(inEv&&line.includes(':')){
+      const idx=line.indexOf(':');
+      const k=line.slice(0,idx).split(';')[0].toUpperCase();
+      const v=line.slice(idx+1).replace(/\\n/g,' ').replace(/\\,/g,',').trim();
+      const dt=val=>{const m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/.exec(val);return m?`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}`:'';};
+      if(k==='DTSTART') cur.start=dt(v);
+      else if(k==='DTEND') cur.end=dt(v);
+      else if(k==='SUMMARY') cur.summary=v;
+      else if(k==='LOCATION') cur.location=v;
+    }
+  }
+  return events;
+}
+
+function toMin(hhmm){const [h,m]=hhmm.split(':').map(Number);return h*60+m;}
+function addDays(isoDate, d){const dt=new Date(isoDate+'T12:00:00');dt.setDate(dt.getDate()+d);return dt.toISOString().slice(0,10);}
+function weekdayIdx(isoDate){const d=new Date(isoDate+'T12:00:00').getDay();return d===0?6:d-1;}
+
+function renderCalendar(){
+  const exact=[], approx=[];
+  SELECTED.forEach((id,idx)=>{
+    const c=DATA&&DATA.courses.find(x=>x.id===id);
+    if(!c) return;
+    const color=PALETTE[idx%PALETTE.length];
+    parseApproxFromNote(c.note).forEach(ap=>{
+      approx.push({ownerId:id, ownerName:c.name, color, weekday:ap.weekday, startTime:ap.startTime, endTime:ap.endTime});
+    });
+  });
+  (GROUP_EVENTS||[]).forEach(ev=>{
+    exact.push({
+      ownerId:'__group__', ownerName:ev.title||'Grupės paskaita', color:GROUP_COLOR,
+      date:ev.start.slice(0,10), startTime:ev.start.slice(11,16), endTime:ev.end.slice(11,16), rooms:ev.rooms||''
+    });
+  });
+
+  if(!SELECTED.length){
+    $('selected-list').innerHTML='<div class="sel-status">Pridėkite dalykų puslapyje „Dalykai“.</div>';
+  }else{
+    $('selected-list').innerHTML=SELECTED.map((id,idx)=>{
+      const c=DATA&&DATA.courses.find(x=>x.id===id);
+      if(!c) return '';
+      const color=PALETTE[idx%PALETTE.length];
+      const ap=parseApproxFromNote(c.note);
+      const st=ap.length?'<div class="sel-status warn">Apytikslis laikas pagal aprašą</div>':
+        (c.schedule?'<div class="sel-status">Tvarkaraštis nuorodoje (žr. VU)</div>':'<div class="sel-status">Nėra laiko duomenų</div>');
+      return `<div class="sel-item"><div style="display:flex;gap:4px"><span class="dot" style="background:${color}"></span><div><strong>${esc(c.name)}</strong>${st}</div></div><button class="rm-btn" type="button" onclick='removeCourse(${JSON.stringify(id)})'>×</button></div>`;
+    }).join('');
+  }
+
+  $('grp-status').textContent=GROUP_EVENTS.length?`Įkelta grupės užsiėmimų: ${GROUP_EVENTS.length}`:'Grupės .ics failas neįkeltas.';
+
+  let conflictCount=0;
+  const seenPairs=new Set(), conflictKeys=new Set();
+  for(const ap of approx){
+    for(const ex of exact){
+      if(weekdayIdx(ex.date)!==ap.weekday) continue;
+      if(toMin(ap.startTime)<toMin(ex.endTime)&&toMin(ex.startTime)<toMin(ap.endTime)){
+        const k=[ap.ownerId,ex.ownerId,ap.weekday,ap.startTime].sort().join('|');
+        if(!seenPairs.has(k)){seenPairs.add(k);conflictCount++;}
+        conflictKeys.add(ap.ownerId+'|approx|'+ap.weekday+'|'+ap.startTime);
+        conflictKeys.add(ex.ownerId+'|'+ex.date+'|'+ex.startTime);
+      }
+    }
+  }
+  for(let i=0;i<approx.length;i++){
+    for(let j=i+1;j<approx.length;j++){
+      const a=approx[i], b=approx[j];
+      if(a.ownerId===b.ownerId||a.weekday!==b.weekday) continue;
+      if(toMin(a.startTime)<toMin(b.endTime)&&toMin(b.startTime)<toMin(a.endTime)){
+        const k=[a.ownerId,b.ownerId,a.weekday,a.startTime].sort().join('|');
+        if(!seenPairs.has(k)){seenPairs.add(k);conflictCount++;}
+        conflictKeys.add(a.ownerId+'|approx|'+a.weekday+'|'+a.startTime);
+        conflictKeys.add(b.ownerId+'|approx|'+b.weekday+'|'+b.startTime);
+      }
+    }
+  }
+
+  if(!SELECTED.length&&!GROUP_EVENTS.length) $('conflict-summary').innerHTML='';
+  else if(conflictCount===0) $('conflict-summary').innerHTML='<div class="ok-box">✓ Dalykų laiko sutapimų nerasta.</div>';
+  else $('conflict-summary').innerHTML=`<div class="err">Yra ${conflictCount} ${ltPlural(conflictCount,'dalykų sutapimas','dalykų sutapimai','dalykų sutapimų')}.</div>`;
+
+  const weekDates=[0,1,2,3,4,5].map(i=>addDays(WEEK_MONDAY,i));
+  $('week-title').textContent=`${weekDates[0]} – ${weekDates[5]}`;
+  let gridHtml='<div class="wg-head">Laikas</div>'+weekDates.map((d,i)=>`<div class="wg-head">${DAYS_LT[i].slice(0,4)}.<br>${d.slice(5)}</div>`).join('');
+  gridHtml+='<div class="wg-hours">';
+  for(let h=8;h<=20;h++) gridHtml+=`<div class="wg-hour" style="top:${(h-8)*55}px">${String(h).padStart(2,'0')}:00</div>`;
+  gridHtml+='</div>';
+  for(let wd=0;wd<6;wd++){
+    const d=weekDates[wd];
+    gridHtml+='<div class="wg-day">';
+    for(const ev of exact.filter(e=>e.date===d)){
+      const top=Math.max(0,(toMin(ev.startTime)-480)/60*55), height=Math.max(22,(toMin(ev.endTime)-toMin(ev.startTime))/60*55);
+      const isConf=conflictKeys.has(ev.ownerId+'|'+ev.date+'|'+ev.startTime);
+      gridHtml+=`<div class="wg-ev ${isConf?'conflict':''}" style="top:${top}px;height:${height}px;background:${ev.color}1A;border-color:${ev.color};color:var(--vu-text-strong)"><b>${esc(ev.ownerName)}</b><small>${ev.startTime}–${ev.endTime}</small></div>`;
+    }
+    for(const ap of approx.filter(a=>a.weekday===wd)){
+      const top=Math.max(0,(toMin(ap.startTime)-480)/60*55), height=Math.max(22,(toMin(ap.endTime)-toMin(ap.startTime))/60*55);
+      const isConf=conflictKeys.has(ap.ownerId+'|approx|'+ap.weekday+'|'+ap.startTime);
+      gridHtml+=`<div class="wg-ev approx ${isConf?'conflict':''}" style="top:${top}px;height:${height}px;background:${ap.color}14;border-color:${ap.color};color:var(--vu-text-strong)"><b>${esc(ap.ownerName)}</b><small>${ap.startTime}–${ap.endTime} · apytiksliai</small></div>`;
+    }
+    gridHtml+='</div>';
+  }
+  $('week-grid').innerHTML=gridHtml;
+}
+
+async function load(){
+  try{
+    const res=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    DATA=await res.json();
+    const t=DATA.updated?new Date(DATA.updated*1000).toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+    const mins=Math.max(1,Math.round((DATA.refresh_seconds||300)/60));
+    $('sub').textContent=`Kūrybos komunikacija (2026 p.m.) · VU duomenys atnaujinti ${t} (atnaujinama kas ~${mins} min.)`;
+    if(DATA.source) $('src').href=DATA.source;
+    renderCalendar();
+  }catch(e){
+    $('err').innerHTML='<div class="err">Nepavyko užkrauti duomenų failo (data.json): '+esc(e)+'</div>';
+  }
+}
+
+$('prev-week').onclick=()=>{WEEK_MONDAY=addDays(WEEK_MONDAY,-7);renderCalendar();};
+$('next-week').onclick=()=>{WEEK_MONDAY=addDays(WEEK_MONDAY,7);renderCalendar();};
+$('sem-week').onclick=()=>{
+  if(GROUP_EVENTS.length){
+    const firstDate=GROUP_EVENTS.map(e=>e.start.slice(0,10)).sort()[0];
+    WEEK_MONDAY=addDays(firstDate,-weekdayIdx(firstDate));
+  }else WEEK_MONDAY='2027-02-08';
+  renderCalendar();
+};
+$('grp-file').onchange=async(ev)=>{
+  const f=ev.target.files&&ev.target.files[0];
+  if(!f) return;
+  GROUP_EVENTS=parseIcsClient(await f.text());
+  localStorage.setItem('vu_group_events',JSON.stringify(GROUP_EVENTS));
+  renderCalendar();
+};
+$('grp-clear').onclick=()=>{GROUP_EVENTS=[];localStorage.removeItem('vu_group_events');renderCalendar();};
+
+load();
+setInterval(load,60000);
+</script>
+</body>
+</html>
